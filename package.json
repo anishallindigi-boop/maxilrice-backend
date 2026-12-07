@@ -1,0 +1,23 @@
+{
+  "name": "skrm-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Express.js + MongoDB backend for SKRM India",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "import:products": "node scripts/importProducts.js",
+    "import:products:dry": "node scripts/importProducts.js --dry-run"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.0",
+    "mongoose": "^9.6.2",
+    "multer": "^2.1.1",
+    "nodemailer": "^10.0.13"
+  }
+}
