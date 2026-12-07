@@ -9,8 +9,8 @@ const { plain } = require('../utils');
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
 
-// Uploaded files live in the Next.js public folder so both servers can serve /uploads/*
-const uploadDir = path.resolve(__dirname, '../../my-app/public/uploads');
+// Uploaded files live inside the backend folder and are served via the API (/api/uploads/*)
+const uploadDir = path.resolve(__dirname, '../../uploads');
 
 async function listAdminMedia(_req, res) {
   try {
@@ -34,7 +34,7 @@ async function uploadAdminMedia(req, res) {
     await connectToDatabase();
     const media = await Media.create({
       filename,
-      url: `/uploads/${filename}`,
+      url: `/api/uploads/${filename}`,
       mimetype: req.file.mimetype,
       size: req.file.size,
     });
@@ -45,4 +45,22 @@ async function uploadAdminMedia(req, res) {
   }
 }
 
-module.exports = { listAdminMedia, uploadAdminMedia };
+async function deleteAdminMedia(req, res) {
+  try {
+    await connectToDatabase();
+    const media = await Media.findById(req.params.id);
+    if (!media) return res.status(404).json({ error: 'Media not found' });
+    try {
+      await fs.unlink(path.join(uploadDir, media.filename));
+    } catch (fileError) {
+      console.warn('Media file remove failed:', media.filename, fileError.message);
+    }
+    await media.deleteOne();
+    res.json({ success: true, message: 'Media deleted successfully' });
+  } catch (error) {
+    console.error('DELETE /api/admin/media error:', error);
+    res.status(500).json({ error: 'Failed to delete media' });
+  }
+}
+
+module.exports = { listAdminMedia, uploadAdminMedia, deleteAdminMedia };

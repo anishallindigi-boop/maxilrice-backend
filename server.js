@@ -29,8 +29,8 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '25mb' }));
 
-/* ---------- Media files are shared with the Next.js public folder ---------- */
-app.use('/uploads', express.static(path.resolve(__dirname, '../my-app/public/uploads')));
+/* ---------- Media files live inside the backend folder and are served via API ---------- */
+app.use('/api/uploads', express.static(path.resolve(__dirname, 'uploads')));
 
 app.get('/api/health', (_req, res) => {
   res.json({ success: true, service: 'skrm-express-backend', uptime: process.uptime() });

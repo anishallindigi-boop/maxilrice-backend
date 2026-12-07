@@ -23,7 +23,7 @@ async function sendEnquiryEmail({ name, email, phone, company, subject, message,
   try {
     const from = `"${siteName()} Enquiries" <${process.env.SMTP_USER}>`;
     const to = process.env.ADMIN_ENQUIRY_EMAIL || process.env.ADMIN_EMAIL || 'admin@example.com';
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
+    const siteUrl = process.env.SITE_URL || '';
 
     const adminHtml = `
       <h2>New Enquiry: ${escapeHtml(subject)}</h2>

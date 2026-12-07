@@ -4,9 +4,8 @@ const path = require('path');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 
-// Share the exact same configuration as the Next.js app. Local server/.env
-// values (loaded second) take precedence over the values in my-app/.env.local.
-dotenv.config({ path: path.resolve(__dirname, '../../my-app/.env.local') });
+// Backend-only environment: values live in server/.env
+// (NEVER read from the Next.js frontend folder)
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 mongoose.set('strictQuery', true);

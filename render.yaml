@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: skrm-backend
+    runtime: node
+    plan: starter
+    rootDir: ./server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@skrmindia.com
+      - key: ADMIN_PASSWORD
+        value: Admin@123
+      - key: ADMIN_SEED_SECRET
+        value: skrm-admin-seed-secret
+      - key: CORS_ORIGIN
+        value: https://your-frontend.vercel.app
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: 465
+      - key: EMAIL_USER
+        value: ""
+      - key: EMAIL_PASS
+        value: ""
+      - key: EMAIL_FROM
+        value: ""

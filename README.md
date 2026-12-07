@@ -10,7 +10,7 @@ there are no Next.js API routes anymore.
 - MongoDB (MongoDB Atlas — same DB used by the Next.js app)
 - JWT (HS256, `jsonwebtoken`) for admin auth
 - bcryptjs for password hashing
-- multer for media uploads (files saved into `../my-app/public/uploads`)
+- multer for media uploads (files saved into `server/uploads`, served via `/api/uploads`)
 - nodemailer for enquiry / reply emails
 
 ## Folder structure
@@ -77,7 +77,7 @@ Copy `.env.example` to `.env` and fill in:
 - `CORS_ORIGIN` (default `http://localhost:3000`)
 - `EMAIL_*` / SMTP settings (enquiry emails)
 
-`server/.env` inherits from `../my-app/.env.local` first, then overrides from `server/.env`.
+`server/.env` is the **single source of truth** for the backend. It does NOT read the Next.js frontend env file — backend values live only in `server/.env` (see `server/.env.example`).
 
 ## API overview
 
