@@ -52,8 +52,6 @@ server/
       sidebarRoutes.js
       navigationRoutes.js
       mediaRoutes.js
-  scripts/
-    importProducts.js       # DOCX (product data.docx) -> MongoDB importer
 ```
 
 ## Run
@@ -62,8 +60,6 @@ server/
 npm install
 npm start        # http://localhost:5000/api/health
 npm run dev      # nodemon
-npm run import:products          # import / refresh products from DOCX
-npm run import:products:dry      # dry-run: parse DOCX, show payload without saving
 ```
 
 ## Environment variables

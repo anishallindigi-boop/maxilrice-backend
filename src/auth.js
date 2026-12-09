@@ -53,18 +53,23 @@ function requireAdmin(req, res, next) {
   return next();
 }
 
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/',
+};
+
 function setAdminCookie(res, token) {
   res.cookie(TOKEN_NAME, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    ...COOKIE_OPTIONS,
     maxAge: SEVEN_DAYS_MS,
-    path: '/',
   });
 }
 
 function clearAdminCookie(res) {
-  res.cookie(TOKEN_NAME, '', { httpOnly: true, maxAge: 0, path: '/' });
+  // Same attributes as when setting, warna browser cookie clear nahi karta.
+  res.clearCookie(TOKEN_NAME, COOKIE_OPTIONS);
 }
 
 module.exports = {
