@@ -131,7 +131,7 @@ async function updateAdminSidebarBlockById(req, res) {
     if (typeof data.order === 'number') update.order = data.order;
 
     const block = await SidebarBlock.findByIdAndUpdate(req.params.id, update, {
-      new: true, runValidators: true,
+      returnDocument: 'after', runValidators: true,
     }).populate('category', 'name slug');
 
     if (!block) return res.status(404).json({ error: 'Block not found' });

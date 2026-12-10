@@ -205,7 +205,7 @@ async function updateAdminProductById(req, res) {
     else delete data.slug;
 
     const product = await Product.findByIdAndUpdate(req.params.id, data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
 

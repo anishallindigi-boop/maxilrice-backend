@@ -97,7 +97,7 @@ async function updateAdminProductCategoryById(req, res) {
     const category = await ProductCategory.findByIdAndUpdate(
       req.params.id,
       { ...data, slug: slugify(data.name) },
-      { new: true }
+      { returnDocument: 'after' }
     ).lean();
 
     if (!category) return res.status(404).json({ success: false, error: 'Category not found' });

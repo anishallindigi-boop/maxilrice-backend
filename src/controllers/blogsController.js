@@ -162,7 +162,7 @@ async function updateAdminBlogById(req, res) {
     }
 
     const blog = await Blog.findByIdAndUpdate(req.params.id, data, {
-      new: true, runValidators: true,
+      returnDocument: 'after', runValidators: true,
     }).populate('category');
 
     if (!blog) return res.status(404).json({ error: 'Blog not found' });
@@ -229,7 +229,7 @@ async function updateAdminBlogCategoryById(req, res) {
     await connectToDatabase();
     const data = { ...(req.body || {}) };
     if (data.name) data.slug = slugify(data.name);
-    const category = await BlogCategory.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true }).lean();
+    const category = await BlogCategory.findByIdAndUpdate(req.params.id, data, { returnDocument: 'after', runValidators: true }).lean();
     if (!category) return res.status(404).json({ error: 'Category not found' });
     res.json({ success: true, category: plain(category), message: 'Category updated successfully' });
   } catch (error) {
